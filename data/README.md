@@ -31,9 +31,6 @@ Source pages:
 - CAISO OASIS: http://oasis.caiso.com
 - Iowa Environmental Mesonet ASOS download: https://mesonet.agron.iastate.edu/request/download.phtml
 
-If you use a different file, edit the `data` block of `config.yaml` so the column names
-and time zone match.
-
 ## Synthetic test file (no download needed)
 
 ```
