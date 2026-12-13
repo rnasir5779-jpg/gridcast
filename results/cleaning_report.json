@@ -1,0 +1,24 @@
+{
+  "hours": 26280,
+  "missing_load_raw": 0,
+  "spikes": 0,
+  "zero_run_hours": 0,
+  "missing_load_after": 0,
+  "stuck_weather_hours": {
+    "temp_bakersfield": 0,
+    "temp_fresno": 0,
+    "temp_riverside": 0,
+    "temp_san_francisco": 0,
+    "temp_el_segundo": 0
+  },
+  "start": "2021-01-01 08:00:00+00:00",
+  "end": "2024-01-01 07:00:00+00:00",
+  "columns": [
+    "load",
+    "temp_bakersfield",
+    "temp_fresno",
+    "temp_riverside",
+    "temp_san_francisco",
+    "temp_el_segundo"
+  ]
+}

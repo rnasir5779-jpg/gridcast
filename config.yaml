@@ -1,0 +1,71 @@
+# GridCast configuration. Every script reads this file.
+# Edit the "data" block so the column names match your CSV.
+
+seed: 42
+
+data:
+  path: data/raw/caiso_weather_2021_2023.csv
+  timestamp_col: timestamp
+  # Time zone the timestamps are written in. scripts/fetch_data.py writes UTC; use
+  # "America/Los_Angeles" for a file in local clock time (DST gaps/duplicates are handled).
+  timestamp_tz: UTC
+  load_col: load_mw
+  # Temperature columns in degrees F. Inland stations drive the load-weighted temperature.
+  inland_temp_cols: [temp_bakersfield, temp_fresno, temp_riverside]
+  inland_weights: [0.30, 0.30, 0.40]
+  coastal_temp_cols: [temp_san_francisco, temp_el_segundo]
+
+cleaning:
+  spike_up_mw: 3000        # one-hour jump up larger than this ...
+  spike_down_mw: 2000      # ... followed by a drop larger than this is a spike
+  max_interp_gap_h: 3      # gaps up to this length are linearly interpolated
+  zero_run_missing_h: 24   # zero runs longer than this are treated as missing
+
+features:
+  # Forecast days are defined on Pacific Standard Time (UTC-8) so every day has 24 hours.
+  day_tz: Etc/GMT+8
+  load_lags_h: [24, 48, 72, 168, 336]
+  cdh_base_f: 65.0
+  hdh_base_f: 55.0
+  # The test year has no archived day-ahead weather forecasts in this file, so future
+  # temperature inputs get Gaussian noise matched to typical day-ahead error (Phase 3, G4).
+  forecast_temp_noise_f: 3.0
+
+split:
+  train: ["2021-01-01", "2022-06-30"]
+  val:   ["2022-07-01", "2022-12-31"]
+  test:  ["2023-01-01", "2023-12-31"]
+
+lstm:
+  encoder_h: 168
+  horizon_h: 24
+  hidden: 64
+  layers: 2
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 150
+  patience: 15
+  alphas: [1.0, 2.0, 3.0, 5.0]   # under-forecast weight; 1.0 = symmetric ablation
+  peak_beta: 4.0                  # extra weight on hours near the month-to-date peak
+  peak_gamma: 0.95                # "near" = actual load >= gamma * PMTD at issue time
+  seeds: [0, 1, 2]
+
+xgboost:
+  n_estimators: 2000
+  learning_rate: 0.03
+  max_depth: 6
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 100
+
+evaluation:
+  skip_first_days: 3              # new-peak metrics skip days 1-3 of each month
+  # Demand-charge simulation (see report Sec. III-F). The facility is a proxy whose
+  # load follows the regional shape, scaled so its 2023 maximum equals facility_peak_kw.
+  facility_peak_kw: 500
+  demand_rate_per_kw: 25.0        # $/kW of monthly maximum demand; set to your tariff
+  shave_fraction: 0.10            # load the facility can shed in an alerted hour
+  cost_per_alert_hour: 5.0        # $ cost of acting on one alert hour
+  threshold_grid: [-0.06, -0.05, -0.04, -0.03, -0.02, -0.01, 0.0, 0.01, 0.02, 0.03]

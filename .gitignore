@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/*
+!data/raw/.gitkeep
+results_quick/
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+.ipynb_checkpoints/

@@ -1,0 +1,246 @@
+{
+  "data_path": "data/raw/caiso_weather_2021_2023.csv",
+  "synthetic": false,
+  "best_alpha": 5.0,
+  "cleaning": {
+    "hours": 26280,
+    "missing_load_raw": 0,
+    "spikes": 0,
+    "zero_run_hours": 0,
+    "missing_load_after": 0,
+    "stuck_weather_hours": {
+      "temp_bakersfield": 0,
+      "temp_fresno": 0,
+      "temp_riverside": 0,
+      "temp_san_francisco": 0,
+      "temp_el_segundo": 0
+    },
+    "start": "2021-01-01 08:00:00+00:00",
+    "end": "2024-01-01 07:00:00+00:00",
+    "columns": [
+      "load",
+      "temp_bakersfield",
+      "temp_fresno",
+      "temp_riverside",
+      "temp_san_francisco",
+      "temp_el_segundo"
+    ]
+  },
+  "n_days": {
+    "train": 539,
+    "val": 184,
+    "test": 365
+  },
+  "test": {
+    "Persistence (yesterday)": {
+      "threshold": 0.01,
+      "MAE": 1186.9078767123287,
+      "RMSE": 1688.5212203373935,
+      "MAPE": 4.790507387076495,
+      "monthly_peaks_flagged": 0,
+      "n_months": 12,
+      "new_peak_recall": 0.0,
+      "false_alarm_h_per_month": 0.0,
+      "alert_h_per_month": 0.0,
+      "peak_under_forecast": 2044.6944444444443,
+      "bill_no_action": 114042.79687925248,
+      "bill": 114042.79687925248,
+      "savings": 0.0,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": 0.0
+    },
+    "Seasonal naive (last week)": {
+      "threshold": 0.03,
+      "MAE": 1686.887785388128,
+      "RMSE": 2501.5141310932786,
+      "MAPE": 6.519817563238477,
+      "monthly_peaks_flagged": 0,
+      "n_months": 12,
+      "new_peak_recall": 0.09722222222222222,
+      "false_alarm_h_per_month": 3.3333333333333335,
+      "alert_h_per_month": 7.0,
+      "peak_under_forecast": 4249.194444444444,
+      "bill_no_action": 114042.79687925248,
+      "bill": 114462.79687925248,
+      "savings": -420.0,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": -6.154495700742447
+    },
+    "XGBoost (observed temp)": {
+      "threshold": 0.02,
+      "MAE": 660.1730166639911,
+      "RMSE": 925.4499274946595,
+      "MAPE": 2.6597642756617166,
+      "monthly_peaks_flagged": 3,
+      "n_months": 12,
+      "new_peak_recall": 0.3611111111111111,
+      "false_alarm_h_per_month": 1.3333333333333333,
+      "alert_h_per_month": 5.083333333333333,
+      "peak_under_forecast": 786.0318739149305,
+      "bill_no_action": 114042.79687925248,
+      "bill": 113819.35634582238,
+      "savings": 223.44053343009728,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": 3.274199529445554
+    },
+    "XGBoost (forecast temp)": {
+      "threshold": 0.02,
+      "MAE": 700.6618244327911,
+      "RMSE": 985.3982745502475,
+      "MAPE": 2.805404651322034,
+      "monthly_peaks_flagged": 3,
+      "n_months": 12,
+      "new_peak_recall": 0.2638888888888889,
+      "false_alarm_h_per_month": 1.5833333333333333,
+      "alert_h_per_month": 4.916666666666667,
+      "peak_under_forecast": 1082.9268934461807,
+      "bill_no_action": 114042.79687925248,
+      "bill": 113665.90628685476,
+      "savings": 376.8905923977145,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": 5.5227893584809715
+    },
+    "LSTM symmetric (alpha=1)": {
+      "threshold": -0.03,
+      "MAE": 726.3802077881262,
+      "RMSE": 1043.566333443609,
+      "MAPE": 2.8983936670546075,
+      "monthly_peaks_flagged": 12,
+      "n_months": 12,
+      "new_peak_recall": 0.9444444444444444,
+      "false_alarm_h_per_month": 25.916666666666668,
+      "alert_h_per_month": 40.583333333333336,
+      "peak_under_forecast": 404.78913023885684,
+      "bill_no_action": 114042.79687925248,
+      "bill": 111492.51043273156,
+      "savings": 2550.286446520913,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": 37.370778501844505
+    },
+    "GridCast LSTM (alpha=5)": {
+      "threshold": -0.02,
+      "MAE": 987.4358677645333,
+      "RMSE": 1358.862807143015,
+      "MAPE": 3.9217330531909913,
+      "monthly_peaks_flagged": 12,
+      "n_months": 12,
+      "new_peak_recall": 1.0,
+      "false_alarm_h_per_month": 32.583333333333336,
+      "alert_h_per_month": 48.333333333333336,
+      "peak_under_forecast": 138.88419212068266,
+      "bill_no_action": 114042.79687925248,
+      "bill": 111752.25777918899,
+      "savings": 2290.5391000634845,
+      "oracle_savings": 6824.279687925256,
+      "pct_of_oracle": 33.5645548660076
+    }
+  },
+  "config": {
+    "seed": 42,
+    "data": {
+      "path": "data/raw/caiso_weather_2021_2023.csv",
+      "timestamp_col": "timestamp",
+      "timestamp_tz": "UTC",
+      "load_col": "load_mw",
+      "inland_temp_cols": [
+        "temp_bakersfield",
+        "temp_fresno",
+        "temp_riverside"
+      ],
+      "inland_weights": [
+        0.3,
+        0.3,
+        0.4
+      ],
+      "coastal_temp_cols": [
+        "temp_san_francisco",
+        "temp_el_segundo"
+      ]
+    },
+    "cleaning": {
+      "spike_up_mw": 3000,
+      "spike_down_mw": 2000,
+      "max_interp_gap_h": 3,
+      "zero_run_missing_h": 24
+    },
+    "features": {
+      "day_tz": "Etc/GMT+8",
+      "load_lags_h": [
+        24,
+        48,
+        72,
+        168,
+        336
+      ],
+      "cdh_base_f": 65.0,
+      "hdh_base_f": 55.0,
+      "forecast_temp_noise_f": 3.0
+    },
+    "split": {
+      "train": [
+        "2021-01-01",
+        "2022-06-30"
+      ],
+      "val": [
+        "2022-07-01",
+        "2022-12-31"
+      ],
+      "test": [
+        "2023-01-01",
+        "2023-12-31"
+      ]
+    },
+    "lstm": {
+      "encoder_h": 168,
+      "horizon_h": 24,
+      "hidden": 64,
+      "layers": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "max_epochs": 150,
+      "patience": 15,
+      "alphas": [
+        1.0,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "peak_beta": 4.0,
+      "peak_gamma": 0.95,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "xgboost": {
+      "n_estimators": 2000,
+      "learning_rate": 0.03,
+      "max_depth": 6,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "early_stopping_rounds": 100
+    },
+    "evaluation": {
+      "skip_first_days": 3,
+      "facility_peak_kw": 500,
+      "demand_rate_per_kw": 25.0,
+      "shave_fraction": 0.1,
+      "cost_per_alert_hour": 5.0,
+      "threshold_grid": [
+        -0.06,
+        -0.05,
+        -0.04,
+        -0.03,
+        -0.02,
+        -0.01,
+        0.0,
+        0.01,
+        0.02,
+        0.03
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+% Loaded only when IEEEtran.cls is missing: approximates the IEEE conference layout for previews.
+\usepackage[margin=0.7in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\newenvironment{IEEEkeywords}{\par\noindent\textbf{\textit{Index Terms}}\textbf{---}\itshape}{\par}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{1.6ex}{0.8ex}{\centering\normalfont\scshape}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.2ex}{0.5ex}{\normalfont\itshape}}
+\makeatother
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\Alph{subsection}}
