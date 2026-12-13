@@ -1,13 +1,12 @@
 """Run the full GridCast pipeline: clean -> features -> baselines -> LSTM -> evaluate.
 
 Usage:
-  python scripts/run_pipeline.py                      # uses data.path from config.yaml
-  python scripts/run_pipeline.py --data data/raw/synthetic_caiso.csv --quick
+  python scripts/run_pipeline.py            # full run on data.path from config.yaml
+  python scripts/run_pipeline.py --quick    # fast smoke test (1 seed, fewer epochs)
 
 Outputs (results/):
   cleaning_report.json, metrics_val.csv, metrics_test.csv, alpha_sensitivity.csv,
-  xgb_importance.csv, predictions_test.csv, results.json, figures/*.png,
-  and report/results_macros.tex (numbers the LaTeX report reads automatically).
+  xgb_importance.csv, predictions_test.csv, results.json, figures/*.png.
 """
 from __future__ import annotations
 
@@ -29,7 +28,6 @@ from gridcast.data import clean, read_raw  # noqa: E402
 from gridcast.evaluate import evaluate, pick_threshold  # noqa: E402
 from gridcast.features import build_frame, split_mask  # noqa: E402
 from gridcast import plots  # noqa: E402
-from gridcast.report_macros import write_macros  # noqa: E402
 
 
 def log(msg: str):
@@ -140,7 +138,7 @@ def main():
         pt[name] = pred[te]
     pt.to_csv(out / "predictions_test.csv")
 
-    # 6. Figures and report numbers
+    # 6. Figures and summary
     synthetic = "synthetic" in cfg["data"]["path"]
     plots.make_all(df, te, preds, mtest, alpha_df, histories, best_alpha, out / "figures", synthetic)
     summary = {
@@ -151,7 +149,6 @@ def main():
         "config": {k: v for k, v in cfg.items() if not k.startswith("_")},
     }
     (out / "results.json").write_text(json.dumps(summary, indent=2, default=str))
-    write_macros(summary, mtest, alpha_df, resolve(cfg, "report/results_macros.tex"))
     log(f"done. results in {out}")
 
 

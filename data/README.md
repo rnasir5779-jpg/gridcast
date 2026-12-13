@@ -30,14 +30,3 @@ missing; the pipeline fills short gaps and averages over the stations that are a
 Source pages:
 - CAISO OASIS: http://oasis.caiso.com
 - Iowa Environmental Mesonet ASOS download: https://mesonet.agron.iastate.edu/request/download.phtml
-
-## Synthetic test file (no download needed)
-
-```
-python scripts/make_synthetic.py      # writes data/raw/synthetic_caiso.csv
-```
-
-It copies the layout and the main patterns of the real file (evening peaks, temperature
-hockey stick, spring solar dip, a spike, a stuck sensor, DST issues) so the full pipeline
-can be checked end to end. Numbers produced from it are not real results; all figures made
-from it are stamped "SYNTHETIC DATA".

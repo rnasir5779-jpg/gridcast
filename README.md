@@ -11,8 +11,8 @@ Models are ranked by demand-charge dollars saved, not only by MAPE.
 
 ## Results at a glance
 
-After a run, `results/metrics_test.csv` has every model's test-year (2023) numbers, and
-`report/results_macros.tex` holds the same numbers for the report. Models compared:
+After a run, `results/metrics_test.csv` has every model's test-year (2023) numbers.
+Models compared:
 
 | Model | Role |
 |---|---|
@@ -38,21 +38,18 @@ gridcast/
 │   ├── baselines.py         persistence, seasonal naive, XGBoost
 │   ├── lstm.py              LSTM model, daily samples, asymmetric loss, training
 │   ├── evaluate.py          MAE/RMSE/MAPE, peak alerts, demand-charge simulation
-│   ├── plots.py             report figures
-│   └── report_macros.py     writes numbers into the LaTeX report
+│   └── plots.py             figures
 ├── scripts/
 │   ├── fetch_data.py        downloads the real CAISO load + weather data
-│   ├── run_pipeline.py      end-to-end run: clean, train, evaluate, figures
-│   └── make_synthetic.py    synthetic test file with the same layout
+│   └── run_pipeline.py      end-to-end run: clean, train, evaluate, figures
 ├── tests/test_pipeline.py   leakage, label, cleaning and evaluation tests
-├── results/                 metrics, predictions, figures (generated)
-└── report/                  IEEE report (LaTeX) that reads results_macros.tex
+└── results/                 metrics and figures (generated)
 ```
 
 ## Setup
 
 Python 3.10 or newer. CPU is enough; a full run takes about 10 minutes on a laptop.
-The results in `results/` and the report were produced with Python 3.13 on CPU.
+The files in `results/` were produced with Python 3.13 on CPU.
 
 ```bash
 git clone https://github.com/rnasir5779-jpg/gridcast.git && cd gridcast
@@ -80,15 +77,10 @@ pip install -r requirements.txt
    This cleans the data, builds features, trains both XGBoost baselines, trains the LSTM
    for each alpha in `config.yaml` (3 seeds each, averaged), picks alpha and the alert
    threshold on the validation set, and evaluates every model on the 2023 test year.
-4. **Build the report** (optional): open `report/gridcast_report.tex` in Overleaf or run
-   `cd report && pdflatex gridcast_report && pdflatex gridcast_report`.
-   The tables and numbers come from `report/results_macros.tex`, which step 3 rewrites.
 
-No real data yet? Run everything on the synthetic file:
+For a quick check that everything runs (about 1 minute after the download):
 ```bash
-python scripts/make_synthetic.py
-python scripts/run_pipeline.py --data data/raw/synthetic_caiso.csv          # full run
-python scripts/run_pipeline.py --data data/raw/synthetic_caiso.csv --quick  # ~30 s smoke test
+python scripts/run_pipeline.py --quick --out results_quick
 ```
 
 ### Expected outputs (`results/`)
@@ -98,7 +90,7 @@ python scripts/run_pipeline.py --data data/raw/synthetic_caiso.csv --quick  # ~3
 | `cleaning_report.json` | hours, spikes removed, gaps filled, stuck weather hours |
 | `metrics_test.csv`, `metrics_val.csv` | all metrics for every model |
 | `alpha_sensitivity.csv` | LSTM results for each under-forecast weight alpha |
-| `predictions_test.csv` | hourly test-year forecasts from every model |
+| `predictions_test.csv` | hourly test-year forecasts from every model (not committed; made by a run) |
 | `xgb_importance.csv` | XGBoost feature importance |
 | `figures/*.png` | EDA, peak week, monthly-peak error, alpha sensitivity, training curve |
 
@@ -126,4 +118,4 @@ All parameters are in `config.yaml`.
 ## Team contributions
 
 Ryan Nasir, Benjamin Nguyen, and Charles Nicolai shared the work equally, with no fixed roles. Each member
-contributed to data preparation, modeling, evaluation, and the report as tasks came up.
+contributed to data preparation, modeling, evaluation, and writing as tasks came up.
